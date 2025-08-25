@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Personal Card Information</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: space-around;
+      padding: 20px;
+      background-color: #3c9410;
+    }
+
+    .container {
+      width: 45%;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 8px;
+    }
+
+    .card {
+      border: 1px solid #cccccc;
+      border-radius: 10px;
+      padding: 20px;
+      background-color: #ffffff;
+    }
+
+    .like-button {
+      display: inline-flex;
+      align-items: center;
+      background-color: #ffdde4;
+      color: #d10000;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 20px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .like-button:hover {
+      background-color: #ffcccc;
+    }
+
+    .preview {
+      font-style: italic;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Personal Information</h2>
+    <label>Name:</label>
+    <input type="text" id="nameInput" oninput="updatePreview()">
+
+    <label>Job Title:</label>
+    <input type="text" id="jobInput" oninput="updatePreview()">
+
+    <label>Address</Address>:</label>
+    <textarea id="AddressInput" rows="3"></textarea>
+
+    <label>Favorite Color:</label>
+    <input type="color" id="colorInput">
+
+    <button onclick="generateCard()">Information Details</button>
+  </div>
+
+  <div class="container">
+    <h2>Your Profile Card</h2>
+    <div class="card" id="profileCard">
+     
+    </div>
+  </div>
+
+  <script>
+    let likeCount = 0;
+
+
+    function updatePreview() {
+      document.getElementById("NAME").textContent = document.getElementById("nameInput").value || '—';
+      document.getElementById("JOB").textContent = document.getElementById("jobInput").value || '—';
+      document.getElementById("Address").textContent = document.getElementId("Address").value || '—';
+    }
+
+    function generateCard() {
+      const name = document.getElementById("nameInput").value;
+      const job = document.getElementById("jobInput").value;
+      const Address = document.getElementById("AddressInput").value;
+      const color = document.getElementById("colorInput").value;
+
+      likeCount = 0;
+
+      const cardHTML = `
+        <div style="color: ${color};">
+          <h3>${name}</h3>
+          <p>${job}</p>
+          <p>${Address}</p>
+          <button class="like-button" onclick="likeProfile()">
+            ❤️ Like
+          </button>
+          <p id="likeCount">${likeCount} likes</p>
+          
+
+        </div>
+      `;
+
+      document.getElementById("profileCard").innerHTML = cardHTML;
+    }
+
+    function likeProfile() {
+       likeCount++;
+      document.getElementById("likeCount").textContent = likeCount;
+      heartButton.addElementById("unlike").textcontent = likeCount ===1 ;
+    
+    }
+  </script>
+</body>
+</html>
